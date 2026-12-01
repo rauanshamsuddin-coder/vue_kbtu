@@ -1,9 +1,14 @@
-# vue-sis-works
+# Telegram Clone (Vue 3 + Pinia + Ant Design Vue)
 
-Работы по курсу «JS Framework Vue» (KBTU). Каждое задание лежит в своей папке.
+## 1. mockapi.io (free: 1 project, 2 resources)
+Add 2 resources:
+- users: email, password, name
+- chats: name, messages   (messages -> type Array, default [])
+Put your project URL into src/actions/api.js (BASE).
+Messages are stored INSIDE a chat (chat.messages), so no third resource needed.
 
-| Папка | Содержимое |
-| --- | --- |
-| `SIS1/JS Solutions` | 6 задач LeetCode на JavaScript |
-| `SIS1/my-first-project` | первый проект на Vue 2 (Vue CLI) |
-| `SIS2/task-manager-vue` | Task Management App на Vue 3 |
+## 2. Run
+npm install
+npm run dev
+
+Login: any email + password. New email = auto-registration.

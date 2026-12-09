@@ -1,10 +1,20 @@
-<template>
-  <router-view/>
-</template>
+<script setup>
+import { useRouter } from 'vue-router'
+import { useAuthStore } from './stores/auth'
 
-<style>
-html, body, #app {
-  margin: 0;
-  height: 100%;
+const auth = useAuthStore()
+const router = useRouter()
+
+function logout() {
+  auth.logout()
+  router.push('/login')
 }
-</style>
+</script>
+
+<template>
+  <nav style="padding: 10px; border-bottom: 1px solid #ccc">
+    <b>Task Manager</b>
+    <button v-if="auth.isAuth" @click="logout" style="float: right">Logout</button>
+  </nav>
+  <router-view />
+</template>
